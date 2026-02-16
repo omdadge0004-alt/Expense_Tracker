@@ -1,0 +1,390 @@
+:root {
+    --bg-color: #0f0e17;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #fffffe;
+    --text-secondary: #a7a9be;
+    --accent-color: #ff8906;
+    --income-color: #2cb67d;
+    --expense-color: #ef476f;
+    --globe-1: #e53170;
+    --globe-2: #3da9fc;
+    --font-main: 'Outfit', sans-serif;
+    --btn-gradient: linear-gradient(135deg, #ff8906 0%, #f25f4c 100%);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    padding: 20px;
+}
+
+/* Background Animations */
+.background-globes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.globe {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    animation: float 10s infinite ease-in-out alternate;
+}
+
+.globe-1 {
+    width: 300px;
+    height: 300px;
+    background: var(--globe-1);
+    top: -50px;
+    left: -50px;
+}
+
+.globe-2 {
+    width: 400px;
+    height: 400px;
+    background: var(--globe-2);
+    bottom: -100px;
+    right: -100px;
+    animation-delay: -5s;
+}
+
+.globe-3 {
+    width: 200px;
+    height: 200px;
+    background: var(--accent-color);
+    top: 40%;
+    left: 40%;
+    opacity: 0.2;
+    filter: blur(60px);
+    animation-duration: 15s;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(30px, 50px) scale(1.1); }
+}
+
+/* Container & Header */
+.container {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 450px;
+    position: relative;
+    z-index: 10;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    font-weight: 700;
+    font-size: 2.5rem;
+    letter-spacing: -1px;
+    background: linear-gradient(to right, #fffffe, #a7a9be);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Balance Card */
+.balance-card {
+    padding: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.balance-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--btn-gradient);
+}
+
+.balance-header .label {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    letter-spacing: 1.5px;
+}
+
+.balance-header h2 {
+    font-size: 3rem;
+    margin: 10px 0 20px;
+    font-weight: 600;
+}
+
+.inc-exp-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 16px;
+    padding: 15px;
+    position: relative;
+}
+
+.divider {
+    width: 1px;
+    height: 40px;
+    background: var(--glass-border);
+}
+
+.money-box {
+    flex: 1;
+    text-align: center;
+    position: relative;
+}
+
+.money-box .label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.money {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.money.plus { color: var(--income-color); }
+.money.minus { color: var(--expense-color); }
+
+.icon-bg {
+    position: absolute;
+    font-size: 3rem;
+    opacity: 0.05;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+/* History List */
+.section h3 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section h3::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 18px;
+    background: var(--accent-color);
+    border-radius: 2px;
+}
+
+.list {
+    list-style-type: none;
+    margin-bottom: 2rem;
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+/* Custom Scrollbar */
+.list::-webkit-scrollbar {
+    width: 6px;
+}
+.list::-webkit-scrollbar-track {
+    background: transparent;
+}
+.list::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 10px;
+}
+
+.list li {
+    background: var(--card-bg);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.list li:hover {
+    background: rgba(255,255,255,0.08);
+    transform: translateX(4px);
+    border-color: var(--glass-border);
+}
+
+.list li.plus { border-left: 4px solid var(--income-color); }
+.list li.minus { border-left: 4px solid var(--expense-color); }
+
+.list li .amount {
+    font-weight: 600;
+    margin-left: auto;
+    margin-right: 15px;
+}
+
+.delete-btn {
+    cursor: pointer;
+    background-color: var(--expense-color);
+    border: 0;
+    color: #fff;
+    font-size: 1rem;
+    padding: 6px;
+    border-radius: 6px;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.list li:hover .delete-btn {
+    opacity: 1;
+}
+
+.delete-btn:hover {
+    transform: scale(1.1);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-secondary);
+    opacity: 0.6;
+}
+
+.empty-state i {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.empty-state.hidden {
+    display: none;
+}
+
+/* Add Transaction Form */
+.add-transaction {
+    padding: 20px;
+}
+
+.form-control {
+    margin: 15px 0;
+}
+
+.form-control label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.form-control small {
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+}
+
+.form-control input {
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    display: block;
+    width: 100%;
+    padding: 12px 12px 12px 42px;
+    font-family: inherit;
+    font-size: 1rem;
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--text-primary);
+    transition: all 0.3s;
+}
+
+.form-control input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 0 4px rgba(255, 137, 6, 0.1);
+}
+
+.btn {
+    cursor: pointer;
+    background: var(--btn-gradient);
+    box-shadow: 0 4px 15px rgba(255, 137, 6, 0.4);
+    color: #fff;
+    border: 0;
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 20px 0 10px;
+    padding: 14px;
+    width: 100%;
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 137, 6, 0.6);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
